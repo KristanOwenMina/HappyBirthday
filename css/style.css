@@ -1,0 +1,77 @@
+:root{--bg:#000;--panel:#111;--text:#fff;--soft:#bdbdbd;--line:rgba(255,255,255,.35);
+  --display:'Cormorant Garamond',Georgia,serif;--body:'EB Garamond',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:1.15rem/1.8 var(--body);min-height:100vh}
+
+/* Stages cross-fade; only the active one is visible and focusable */
+.stage{position:fixed;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s;
+  padding:max(24px,env(safe-area-inset-top)) 20px max(100px,env(safe-area-inset-bottom))}
+.stage.active{opacity:1;visibility:visible}
+#intro,#loading{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:28px;text-align:center}
+
+.lead,#loadText{font:italic 300 clamp(1.5rem,4vw,2.2rem)/1.4 var(--display);max-width:30ch}
+.frame{position:relative;width:min(820px,100%);border:1px solid var(--line);padding:8px}
+video{display:block;width:100%;max-height:60vh;aspect-ratio:16/9;object-fit:contain}
+#play{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.note{color:var(--soft)}
+
+.btn{background:#000;color:#fff;border:1px solid #fff;padding:12px 38px;font:1.1rem var(--body);cursor:pointer;
+  transition:box-shadow .5s,transform .2s}
+.btn:hover{box-shadow:0 0 0 5px rgba(255,255,255,.12),0 0 28px rgba(255,255,255,.3)}
+.btn:active{transform:scale(.96)}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.reveal{animation:rise 1.6s both}
+
+/* Loading: a wax-seal ring that draws itself around a dot */
+.seal{width:90px;height:90px;border-radius:50%;border:1px solid var(--line);border-top-color:#fff;animation:spin 1.6s linear infinite;
+  background:radial-gradient(circle,#fff 3px,transparent 4px)}
+#loadText{animation:pulse 1.8s ease-in-out infinite}
+
+/* Letter layout */
+#letter{display:grid;grid-template-columns:260px minmax(0,680px);grid-auto-rows:max-content;justify-content:center;align-content:start;gap:40px;padding-top:56px}
+#index{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;align-self:start}
+#index button{display:flex;gap:14px;background:#000;color:var(--soft);border:1px solid var(--line);
+  padding:12px 16px;font:1.05rem var(--body);text-align:left;cursor:pointer;transition:.35s}
+#index button:hover{color:#fff;border-color:#fff}
+#index button[aria-current="true"]{color:#000;background:#fff;border-color:#fff}
+.sheet{background:var(--panel);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:7px;
+  padding:clamp(28px,6vw,68px);min-height:65vh;display:flex;flex-direction:column}
+.sheet section{display:none}
+.sheet section.on{display:block}
+.sheet section.on>*{animation:rise .9s both}
+.sheet section.on>:nth-child(2){animation-delay:.15s}
+.sheet section.on>:nth-child(n+3){animation-delay:.3s}
+h2{font:300 clamp(2rem,5vw,3rem)/1.2 var(--display);margin-bottom:28px}
+p,li{margin-bottom:1.2em}
+ul{list-style:none}
+li{border-bottom:1px solid var(--line);padding-bottom:1em}
+.sign{text-align:right;font:italic 1.5rem var(--display);margin-top:40px}
+.memories{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+figure{border:1px solid var(--line);padding:10px;color:var(--soft);text-align:center}
+figure img,.empty{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.empty{display:grid;place-items:center;background:#000;margin-bottom:8px}
+#next{margin:auto auto 0;background:transparent}
+
+/* Music control */
+.player{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;
+  background:#000;border:1px solid var(--line);padding:8px 14px}
+.player button{background:none;border:0;color:#fff;font:1rem var(--body);cursor:pointer}
+.player input{width:80px;accent-color:#fff}
+.bars{display:flex;gap:3px;align-items:flex-end;height:14px}
+.bars i{width:2px;height:3px;background:#fff}
+.playing .bars i{animation:bar .8s ease-in-out infinite alternate}
+.bars i:nth-child(2){animation-delay:.25s!important}
+.bars i:nth-child(3){animation-delay:.5s!important}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{50%{opacity:.4}}
+@keyframes bar{to{height:14px}}
+
+@media(max-width:800px){
+  #letter{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:max(16px,env(safe-area-inset-top))}
+  #index{flex-direction:row;overflow-x:auto;position:static;padding:4px}
+  #index button{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
